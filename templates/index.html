@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>VoiceGuide — Ask. Find. Download.</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="VoiceGuide home">
+      <span class="brand-mark">V</span>
+      <span><strong>VoiceGuide</strong><small>Ask. Find. Download.</small></span>
+    </a>
+    <nav><a href="#how-it-works" data-i18n="how">How it works</a><a href="#history" data-i18n="history">Recent downloads</a></nav>
+    <label class="language-wrap"><span class="sr-only">Language</span>
+      <select id="language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option></select>
+    </label>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">PUBLIC DOCUMENT DISCOVERY</span></div>
+      <h1 data-i18n="headline">The document you need,<br><em>without the searching.</em></h1>
+      <p class="subhead" data-i18n="subhead">Tell us what you're looking for. VoiceGuide finds public documents and helps you download the right one.</p>
+      <form id="search-form" class="search-panel">
+        <label for="query" class="sr-only" data-i18n="inputLabel">Describe the document you need</label>
+        <textarea id="query" rows="2" maxlength="500" placeholder="e.g. Find the latest Karnataka scholarship application form..." required></textarea>
+        <div class="search-actions">
+          <div class="left-actions">
+            <button type="button" id="mic" class="icon-button" aria-label="Speak your request" title="Speak your request">🎙</button>
+            <span id="voice-status" class="voice-status" aria-live="polite" data-i18n="voiceHint">Speak or type your request</span>
+          </div>
+          <button type="submit" id="search-button" class="primary-button"><span data-i18n="search">Find documents</span><span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <div class="examples"><span data-i18n="try">TRY</span>
+        <button class="prompt-chip">Find the official driving licence application form</button>
+        <button class="prompt-chip">Beginner-friendly Python networking notes PDF</button>
+        <button class="prompt-chip">ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿವೇತನ ಅರ್ಜಿ</button>
+      </div>
+      <p class="privacy-note"><span>◇</span> <span data-i18n="privacy">Only public documents. No passwords or personal account access.</span></p>
+    </section>
+
+    <section id="results-section" class="results-section hidden" aria-live="polite">
+      <div class="results-heading">
+        <div><span class="eyebrow" data-i18n="resultsEyebrow">YOUR SEARCH</span><h2 id="results-title">Documents we found</h2></div>
+        <span id="mode-pill" class="mode-pill">DEMO MODE</span>
+      </div>
+      <div id="status-message" class="status-message hidden"></div>
+      <div id="recommendation" class="recommendation hidden"></div>
+      <div id="results-list" class="results-list"></div>
+    </section>
+
+    <section id="how-it-works" class="how-section">
+      <div class="section-kicker">SIMPLE BY DESIGN</div><h2 data-i18n="howTitle">From a question to a document.</h2>
+      <div class="steps">
+        <article><span>01</span><h3 data-i18n="step1">Ask naturally</h3><p data-i18n="step1d">Type or speak in English or Kannada. No exact file name needed.</p></article>
+        <article><span>02</span><h3 data-i18n="step2">Review the match</h3><p data-i18n="step2d">See the source, format, trust notes and why it matches.</p></article>
+        <article><span>03</span><h3 data-i18n="step3">Choose to download</h3><p data-i18n="step3d">Preview supported PDFs and confirm before any file is retrieved.</p></article>
+      </div>
+    </section>
+
+    <section id="history" class="history-section">
+      <div class="history-title"><div><div class="section-kicker" data-i18n="historyKicker">ON THIS DEVICE</div><h2 data-i18n="history">Recent downloads</h2></div><button id="clear-history" class="text-button" data-i18n="clear">Clear history</button></div>
+      <div id="history-list" class="history-list"><p class="muted" data-i18n="noHistory">Your confirmed downloads will appear here.</p></div>
+    </section>
+  </main>
+
+  <footer><span class="brand-mini">V</span><span>VoiceGuide</span><span class="footer-right">Ask. Find. Download.</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
